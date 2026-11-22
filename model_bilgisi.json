@@ -1,0 +1,60 @@
+{
+  "tohum": 43,
+  "donusturucu": "litert_torch",
+  "sicaklik": 1.33,
+  "dogrulama_dogrulugu": 0.93,
+  "dogrulama_hata_sayisi": 76,
+  "guven_esigi_gecici": 0.7,
+  "esik_tablosu": [
+    {
+      "esik": 0.5,
+      "kapsam": 0.986,
+      "kabul_edilenlerde_dogruluk": 0.936
+    },
+    {
+      "esik": 0.6,
+      "kapsam": 0.961,
+      "kabul_edilenlerde_dogruluk": 0.942
+    },
+    {
+      "esik": 0.7,
+      "kapsam": 0.913,
+      "kabul_edilenlerde_dogruluk": 0.953
+    },
+    {
+      "esik": 0.8,
+      "kapsam": 0.82,
+      "kabul_edilenlerde_dogruluk": 0.963
+    },
+    {
+      "esik": 0.9,
+      "kapsam": 0.717,
+      "kabul_edilenlerde_dogruluk": 0.973
+    },
+    {
+      "esik": 0.95,
+      "kapsam": 0.651,
+      "kabul_edilenlerde_dogruluk": 0.987
+    }
+  ],
+  "tflite_uyum": {
+    "en_buyuk_fark": 2e-06,
+    "ayni_tahmin": "16/16"
+  },
+  "girdi": "1x3x224x224 (NCHW), float32, piksel değerleri 0-1 aralığında; normalizasyon ve sıcaklık modelin içinde",
+  "boyutlandirma": "224x224'e doğrudan yeniden boyutlandırma (oran korunmaz), eğitimdekiyle aynı",
+  "cikti": "11 sınıf için olasılık (softmax, sıcaklık uygulanmış)",
+  "siniflar": [
+    "01_Misir_Adi_Pas",
+    "02_Misir_Gri_Yaprak_Lekesi",
+    "03_Misir_Saglikli",
+    "04_Misir_Yaprak_Yanikligi",
+    "05_Pirinc_Boyun_Yanikligi",
+    "06_Pirinc_Kahverengi_Leke",
+    "07_Pirinc_Saglikli",
+    "08_Pirinc_Yaprak_Yanikligi",
+    "09_Tutun_Kahverengi_Leke",
+    "10_Tutun_Kurbaga_Gozu",
+    "11_Tutun_Saglikli"
+  ]
+}

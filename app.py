@@ -360,6 +360,7 @@ with sekme2:
 
         # Haritayı Streamlit'te göster
         st_data = st_folium(m, width="100%", height=420)
+        st.caption("🟢 Sağlıklı / Düşük Risk  |  🔵 Hastalık - Düşük Yayılım Riski (<%70)  |  🟠 Orta-Yüksek Risk (%70–%84,9)  |  🔴 Yüksek Risk (≥%85)")
     else:
         st.info("Haritada gösterilecek kayıt bulunamadı.")
 

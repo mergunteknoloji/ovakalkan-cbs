@@ -2,3 +2,5 @@ streamlit
 pillow
 numpy
 ai-edge-litert
+folium
+streamlit-folium

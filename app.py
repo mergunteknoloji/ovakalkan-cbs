@@ -1,3 +1,5 @@
+import folium
+from streamlit_folium import st_folium
 import os
 import json
 import urllib.request
@@ -178,7 +180,17 @@ def tarimsal_risk_hesapla(sinif_kodu, yz_guven_yuzde, sicaklik_c, nem_yuzde, yag
         return risk, "Yüksek Risk"
     if risk >= 70.0:
         return risk, "Orta-Yüksek Risk"
-    return risk, "Orta / Düşük Risk"
+    return risk, "Orta / Düşük Risk"    
+
+def harita_renk_sec(risk_sev):
+    if risk_sev == "Yüksek Risk":
+        return "red"
+    elif risk_sev == "Orta-Yüksek Risk":
+        return "orange"
+    elif risk_sev == "Orta / Düşük Risk":
+        return "blue"
+    else:
+        return "green" # Sağlıklı / Düşük Risk
 
 def html_haritayi_guncelle(veriler):
     if not os.path.exists(HARITA_HTML_YOLU):
@@ -320,15 +332,36 @@ with sekme2:
     kayitlar = st.session_state.kayitlar
     st.caption("Harita üzerinde yakınlaştırma yaparken sayfa kaydırması takılırsa harita dışındaki boşluktan veya aşağıdaki kayıt bölümünden aşağı kaydırabilirsiniz.")
 
-    if os.path.exists(HARITA_HTML_YOLU):
-        with open(HARITA_HTML_YOLU, "r", encoding="utf-8") as f:
-            st.components.v1.html(f.read(), height=420, scrolling=False)
+    if kayitlar:
+        # Haritayı oluştur (Başlangıç noktasını Bafra'ya ortala)
+        m = folium.Map(location=[41.5678, 35.9069], zoom_start=11)
+
+        # Kayıtları haritaya ekle
+        for k in kayitlar:
+            renk = harita_renk_sec(k.get("risk_seviyesi", ""))
+
+            # Bilgi Kutucuğu (Popup) İçeriği
+            popup_html = f"""
+            <div style="font-family: Arial, sans-serif; width: 250px;">
+                <h4 style="margin-top: 0; margin-bottom: 5px;">{k.get('mahalle', '')}</h4>
+                <p style="margin: 0; font-size: 13px;"><b>Ürün:</b> {k.get('urun', '')} | <b>Teşhis:</b> {k.get('hastalik_adi', '')} (%{k.get('yz_guven', '')})</p>
+                <p style="margin: 0; font-size: 13px;"><b>Meteoroloji:</b> {k.get('sicaklik_c', '')} °C | %{k.get('nem_yuzde', '')} Nem | {k.get('yagis_mm', 0)} mm Yağış</p>
+                <p style="margin: 0; font-size: 13px;"><b>Birleşik Risk:</b> %{k.get('birlesik_risk', '')} ({k.get('risk_seviyesi', '')})</p>
+                <p style="margin: 0; font-size: 11px; color: gray;">Kayıt ID: {k.get('id', '')}</p>
+            </div>
+            """
+
+            folium.Marker(
+                location=[k.get("enlem", 41.575), k.get("boylam", 35.895)],
+                popup=folium.Popup(popup_html, max_width=300),
+                tooltip=f"{k.get('urun', '')} - {k.get('hastalik_adi', '')}",
+                icon=folium.Icon(color=renk, icon="leaf")
+            ).add_to(m)
+
+        # Haritayı Streamlit'te göster
+        st_data = st_folium(m, width="100%", height=420)
     else:
-        st.map(
-            [{"lat": k.get("enlem", 41.575), "lon": k.get("boylam", 35.895)} for k in kayitlar],
-            zoom=10,
-            height=420,
-        )
+        st.info("Haritada gösterilecek kayıt bulunamadı.")
 
     st.divider()
     st.subheader(f"📋 Sahadaki Gözlem & Uyarı Kayıtları ({len(kayitlar)} Kayıt)")
